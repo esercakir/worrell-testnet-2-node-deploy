@@ -159,6 +159,15 @@ sed -i "/^\[statesync\]/,/^\[blocksync\]/ {
 }" $T2_HOME/config/config.toml
 ```
 
+If the node has already run (log says `Found local state with non-zero height, skipping state sync`), reset the chain data. Keys and config are kept:
+
+```bash
+sudo systemctl stop worrelld-t2
+cp $T2_HOME/data/priv_validator_state.json $HOME/t2_state.backup
+worrelld-t2 comet unsafe-reset-all --keep-addr-book --home $T2_HOME
+cp $HOME/t2_state.backup $T2_HOME/data/priv_validator_state.json
+```
+
 Skip this step to sync from genesis instead.
 
 ## 11. Start and follow logs

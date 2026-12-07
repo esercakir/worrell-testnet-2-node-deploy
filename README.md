@@ -159,6 +159,15 @@ sed -i "/^\[statesync\]/,/^\[blocksync\]/ {
 }" $T2_HOME/config/config.toml
 ```
 
+Node daha önce çalıştıysa (logda `Found local state with non-zero height, skipping state sync`) zincir verisini sıfırlayın. Anahtarlar ve ayarlar korunur:
+
+```bash
+sudo systemctl stop worrelld-t2
+cp $T2_HOME/data/priv_validator_state.json $HOME/t2_state.backup
+worrelld-t2 comet unsafe-reset-all --keep-addr-book --home $T2_HOME
+cp $HOME/t2_state.backup $T2_HOME/data/priv_validator_state.json
+```
+
 State sync istemiyorsanız bu adımı atlayın, node genesis'ten senkronlanır.
 
 ## 11. Başlat ve logları izle
